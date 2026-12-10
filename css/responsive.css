@@ -9,6 +9,8 @@
     background: linear-gradient(currentColor, currentColor) center / 100% var(--icon-stroke) no-repeat;
   }
   .header-actions button { padding-inline: var(--header-bag-padding); }
+  /* 메뉴 폭과 헤더·항목 간격은 variables.css의 Tablet 모드를 따른다. */
+  .menu-layout { width: min(var(--container-width), calc(100% - 2 * var(--margin-side))); }
   .hero {
     --hero-top: url('../assets/hero-tablet-top.jpg');
     --hero-bottom: url('../assets/hero-tablet-bottom.jpg');
@@ -31,6 +33,9 @@
     --hero-top-height: 10.484%;
     --hero-bottom-height: 44.677%;
   }
+  /* 작은 화면에서도 번호와 화살표를 제목 양쪽에 유지한다. */
+  .menu-links a { gap: var(--12); }
+  .menu-actions { column-gap: var(--gap-xl); }
   .hero h1 { font-size: clamp(2.4rem, 12.3vw, var(--font-display)); }
   .hero-subtitle { margin-top: var(--gap-md); }
   .hero-description { line-height: 2; }
@@ -83,4 +88,30 @@
   .product-name { font-size: var(--font-h3); }
   .journal .story-copy .text-link { margin-top: var(--gap-xl); min-height: 2.25rem; }
   .footer-mark { margin-block: var(--gap-xl); }
+}
+
+/* 기존 TEA 화면 구분에 맞춰 로고 비율과 시안의 세로 간격을 적용한다. */
+@media (max-width: 74.99rem) {
+  .intro {
+    --intro-mark-image: url("../assets/intro-mark-tablet.png");
+    --intro-mark-ratio: 672 / 205;
+    --intro-dark-gap: 2rem;
+    --intro-logo-gap: 1.6875rem;
+    --intro-button-gap: 0.9375rem;
+    --intro-light-offset: 0.8125rem;
+  }
+  .intro-click { display: none; }
+  .intro-tap { display: inline; }
+}
+
+@media (max-width: 39.99rem) {
+  .intro {
+    --intro-mark-image: url("../assets/intro-mark-mobile.png");
+    --intro-mark-ratio: 350 / 107;
+    --intro-dark-gap: 1.5rem;
+    --intro-logo-gap: 1.3125rem;
+    --intro-button-gap: 0.6875rem;
+    --intro-light-offset: 0.625rem;
+  }
+  .intro-hint { font-size: 0.8125rem; }
 }

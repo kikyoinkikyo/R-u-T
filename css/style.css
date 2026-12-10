@@ -162,6 +162,210 @@ body:has(.panel[open]) { overflow: hidden; }
 .search-results button:hover { text-decoration: underline; }
 .detail-image { width: 100%; max-height: 46vh; object-fit: contain; margin-bottom: var(--gap-sm); }
 .detail-price { margin-top: var(--gap-sm); font-weight: 600; }
-.menu-panel nav { display: grid; gap: var(--menu-item-gap); font: var(--font-menu)/1 var(--font-serif); }
-.menu-actions { display: flex; gap: var(--menu-content-gap); margin-top: var(--menu-top-gap); }
+
+/* 전체 화면 메뉴. 공간이 부족하면 메뉴 자체만 스크롤한다. */
+html:has(.menu-panel[open]), body:has(.menu-panel[open]) { overflow: hidden; }
+.menu-panel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--background-dark);
+  color: var(--text-inverse);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.menu-panel::backdrop { background: var(--background-dark); }
+.menu-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-bottom: var(--menu-bottom-inset);
+}
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--header-height);
+  font-size: var(--font-navigation);
+}
+.menu-close {
+  display: grid;
+  place-items: center start;
+  width: var(--icon-touch);
+  height: var(--icon-touch);
+}
+.menu-close span {
+  position: relative;
+  display: block;
+  width: var(--24);
+  height: var(--24);
+}
+.menu-close span::before, .menu-close span::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - var(--icon-stroke) / 2) 1px auto;
+  border-top: var(--icon-stroke) solid currentColor;
+  transform: rotate(45deg);
+}
+.menu-close span::after { transform: rotate(-45deg); }
+.menu-bag { min-height: var(--icon-touch); }
+.menu-content {
+  display: grid;
+  gap: calc(var(--menu-content-gap) - 1px);
+  padding-block: var(--menu-top-gap) var(--menu-content-gap);
+}
+.menu-links { display: grid; gap: var(--menu-item-gap); }
+.menu-links a {
+  display: grid;
+  grid-template-columns: 0.875rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--16);
+  /* 48px 제목에 58px 행 높이를 적용해 구분선까지 간격을 맞춘다. */
+  font: var(--font-menu)/var(--menu-row-height) var(--font-serif);
+}
+.menu-number { color: var(--menu-number-color); font: var(--font-caption)/1 var(--font-sans); }
+.menu-arrow {
+  width: var(--24);
+  height: var(--24);
+  position: relative;
+  color: var(--menu-arrow-color);
+}
+.menu-arrow::before, .menu-arrow::after { content: ''; position: absolute; }
+.menu-arrow::before { inset: calc(50% - var(--icon-stroke) / 2) 0.25rem auto 0.1875rem; border-top: var(--icon-stroke) solid currentColor; }
+.menu-arrow::after {
+  top: 50%;
+  right: 0.3125rem;
+  width: 0.6875rem;
+  aspect-ratio: 1;
+  border-top: var(--icon-stroke) solid currentColor;
+  border-right: var(--icon-stroke) solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-xs) var(--menu-content-gap);
+  padding-top: calc(var(--menu-content-gap) - var(--12));
+  border-top: 1px solid var(--menu-divider);
+  font-size: var(--font-navigation);
+}
 .menu-actions button { min-height: var(--icon-touch); }
+.menu-links a:hover [lang], .menu-actions button:hover, .menu-bag:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* 자동 위 여백으로 로고를 아래에 두고 원본 이미지 비율을 유지한다. */
+.menu-wordmark { width: 100%; height: auto; flex: none; margin-top: auto; }
+
+/* 인트로 스크롤은 대화상자 안에서만 일어난다. */
+html:has(.intro[open]), body:has(.intro[open]) { overflow: hidden; }
+.intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--background-base);
+  color: var(--text-primary);
+  --intro-mark-image: url("../assets/intro-mark-desktop.png");
+  --intro-mark-ratio: 1680 / 509;
+  --intro-dark-gap: 2.75rem;
+  --intro-logo-width: var(--logo-width);
+  --intro-logo-gap: 2.4375rem;
+  --intro-button-gap: 1.5rem;
+  --intro-light-offset: 1rem;
+}
+
+.intro[data-theme="dark"] {
+  background: var(--background-dark);
+  color: var(--text-inverse);
+}
+
+/* 최소 높이만 뷰포트에 맞춰 낮은 화면에서도 위아래가 잘리지 않는다. */
+.intro-layout {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 1rem var(--margin-side);
+}
+
+.intro[data-theme="light"] .intro-layout {
+  padding-block-start: calc(1rem + var(--intro-light-offset));
+}
+
+.intro-dark-entry {
+  display: grid;
+  justify-items: center;
+  gap: var(--intro-dark-gap);
+  width: min(100%, var(--container-width));
+}
+
+.intro-mark {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--intro-mark-ratio);
+  background: currentColor;
+  /* 투명 로고를 마스크로 사용해 원래 형태대로 색만 바꾼다. */
+  mask: var(--intro-mark-image) center / contain no-repeat;
+  forced-color-adjust: none;
+}
+
+.intro-dark-entry:focus-visible .intro-mark { background: var(--intro-logo-hover); }
+@media (hover: hover) {
+  .intro-dark-entry:hover .intro-mark { background: var(--intro-logo-hover); }
+}
+
+.intro-hint {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.16em;
+  color: var(--border-default);
+}
+
+.intro-tap { display: none; }
+
+.intro-light-content {
+  display: grid;
+  justify-items: center;
+  width: min(100%, var(--intro-image-width));
+}
+
+.intro-logo { width: var(--intro-logo-width); margin-bottom: var(--intro-logo-gap); }
+.intro-logo img { width: 100%; height: auto; }
+
+.intro-photo { width: 100%; }
+.intro-photo img {
+  width: 100%;
+  height: var(--intro-image-height);
+  object-fit: cover;
+}
+
+.intro-light-entry {
+  display: grid;
+  place-items: center;
+  width: 11.375rem;
+  max-width: 100%;
+  min-height: 3.375rem;
+  margin-top: var(--intro-button-gap);
+  border: 1px solid var(--border-default);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* 처음에는 대화상자를 알리고, Tab을 누르면 진입 버튼에 포커스가 간다. */
+.intro-layout:focus { outline: none; }

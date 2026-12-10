@@ -7,6 +7,13 @@
   --background-surface: #f8f9f9;
   --border-default: #cdd2d5;
   --overlay-default: #10141666;
+  /* 메뉴 캡처에서 확인한 보조 색상과 행 높이 */
+  --menu-divider: #363a3c;
+  --menu-number-color: color-mix(in srgb, var(--text-inverse) 50%, transparent);
+  --menu-arrow-color: color-mix(in srgb, var(--text-inverse) 70%, transparent);
+  --menu-row-height: 3.625rem;
+  --menu-bottom-space: 2.4375rem;
+  --menu-bottom-inset: max(var(--menu-bottom-space), env(safe-area-inset-bottom, 0px));
   --primary-base: #4d6976;
   --primary-hover: #304b57;
   --state-disabled: #a4adb3;
@@ -226,6 +233,7 @@
     --menu-content-gap: 2rem;
     --menu-item-gap: 2rem;
     --menu-top-gap: 3rem;
+    --menu-bottom-space: var(--24);
     --product-columns: 2;
     --product-card-width: 10.4375rem;
     --product-image-height: 13.9169rem;
@@ -258,4 +266,9 @@
     --journal-image-ratio: 21.875 / 15;
     --product-image-ratio: 10.4375 / 13.9169;
   }
+}
+
+/* 다크 인트로 로고의 호버·키보드 포커스 색 */
+:root {
+  --intro-logo-hover: var(--primary-base);
 }
