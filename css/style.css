@@ -18,9 +18,9 @@
 .hero {
   --hero-top: url('../assets/hero-desktop-top.jpg');
   --hero-bottom: url('../assets/hero-desktop-bottom.jpg');
-  --hero-top-width: 55.2%;
-  --hero-top-height: 46.4%;
-  --hero-bottom-height: 25.9%;
+  --hero-top-width: calc(1058 / 1918 * 100%);
+  --hero-top-ratio: 1058 / 456;
+  --hero-bottom-ratio: 1918 / 255;
   position: relative;
   display: grid;
   align-items: start;
@@ -30,28 +30,32 @@
   color: var(--text-inverse);
   background: var(--background-hero);
 }
-/* 캡처의 글자와 버튼을 피해 추출한 두 사진 영역을 이어 붙인다. */
+/* 두 조각을 같은 배율로 확대해 경계와 원본 비율을 유지한다. */
 .hero-photo {
   position: absolute;
   z-index: -1;
   inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: end;
 }
 .hero-photo::before, .hero-photo::after {
   content: '';
-  position: absolute;
-  right: 0;
-  background-size: 100% 100%;
+  flex: none;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
 }
 .hero-photo::before {
-  bottom: var(--hero-bottom-height);
   width: var(--hero-top-width);
-  height: var(--hero-top-height);
+  aspect-ratio: var(--hero-top-ratio);
+  /* 이미지가 소수점 크기로 그려질 때도 조각 사이에 빈 줄이 생기지 않게 한다. */
+  margin-bottom: -1px;
   background-image: var(--hero-top);
 }
 .hero-photo::after {
-  inset-inline: 0;
-  bottom: 0;
-  height: var(--hero-bottom-height);
+  width: 100%;
+  aspect-ratio: var(--hero-bottom-ratio);
   background-image: var(--hero-bottom);
 }
 .hero-content { padding: var(--hero-padding-top) var(--margin-side) var(--gap-xl) var(--hero-padding-left); }
@@ -163,25 +167,30 @@ body:has(.panel[open]) { overflow: hidden; }
 .detail-image { width: 100%; max-height: 46vh; object-fit: contain; margin-bottom: var(--gap-sm); }
 .detail-price { margin-top: var(--gap-sm); font-weight: 600; }
 
-/* 전체 화면 메뉴. 공간이 부족하면 메뉴 자체만 스크롤한다. */
+/* 메뉴는 디자인 높이까지만 커지고, 짧은 화면에서는 내부만 스크롤한다. */
 html:has(.menu-panel[open]), body:has(.menu-panel[open]) { overflow: hidden; }
 .menu-panel {
+  --menu-design-height: 1024px;
   position: fixed;
   inset: 0;
   width: 100%;
   max-width: none;
-  height: 100%;
+  height: 100vh;
   height: 100dvh;
-  max-height: none;
+  max-height: var(--menu-design-height);
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
   border: 0;
   background: var(--background-dark);
   color: var(--text-inverse);
-  overflow: auto;
+  overflow-y: auto;
   overscroll-behavior: contain;
 }
-.menu-panel::backdrop { background: var(--background-dark); }
+.menu-panel::backdrop { background: var(--overlay-default); }
+@media (max-width: 39.99rem) {
+  .menu-panel { --menu-design-height: 844px; }
+}
 .menu-layout {
   display: flex;
   flex-direction: column;

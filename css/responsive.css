@@ -14,9 +14,9 @@
   .hero {
     --hero-top: url('../assets/hero-tablet-top.jpg');
     --hero-bottom: url('../assets/hero-tablet-bottom.jpg');
-    --hero-top-width: 59%;
-    --hero-top-height: 19.3%;
-    --hero-bottom-height: 48%;
+    --hero-top-width: calc(452 / 766 * 100%);
+    --hero-top-ratio: 452 / 167;
+    --hero-bottom-ratio: 766 / 414;
     background-color: #06090c;
   }
   .hero-subtitle { margin-top: var(--gap-xl); }
@@ -27,11 +27,17 @@
 
 @media (max-width: 39.99rem) {
   .hero {
-    --hero-top: url('../assets/hero-mobile-top.jpg');
     --hero-bottom: url('../assets/hero-mobile-bottom.jpg');
-    --hero-top-width: 42.1%;
-    --hero-top-height: 10.484%;
-    --hero-bottom-height: 44.677%;
+    --hero-bottom-ratio: 390 / 277;
+  }
+  .hero-photo::before {
+    /* 같은 사진의 태블릿 조각에서 모바일에 잘렸던 다기 왼쪽까지 표시한다.
+       원본 픽셀 좌표를 맞춰 6px 겹친 뒤 아래쪽 사진으로 부드럽게 연결한다. */
+    z-index: 1;
+    aspect-ratio: 452 / 134;
+    margin-bottom: calc(-6 / 766 * 100%);
+    background-position: left 24.24%;
+    mask-image: linear-gradient(#000 calc(100% * 128 / 134), transparent);
   }
   /* 작은 화면에서도 번호와 화살표를 제목 양쪽에 유지한다. */
   .menu-links a { gap: var(--12); }
@@ -75,7 +81,6 @@
 }
 
 @media (max-width: 39.99rem) {
-  .hero-photo::before { clip-path: none; }
   .hero .outlined-button { margin-top: var(--gap-xl); }
   .philosophy h2::after { margin-block: var(--gap-md) var(--gap-lg); }
   .section-title { margin-bottom: calc(var(--gap-xl) + var(--4)); }
