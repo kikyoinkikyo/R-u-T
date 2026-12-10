@@ -1,0 +1,86 @@
+/* 변수 파일과 같은 기준으로 태블릿·모바일 배치를 적용한다. */
+@media (max-width: 74.99rem) {
+  .desktop-nav, .desktop-action { display: none; }
+  .menu-toggle { display: grid; place-items: center start; width: var(--icon-touch); height: var(--icon-touch); }
+  .menu-toggle span {
+    width: var(--icon-sm);
+    height: .8rem;
+    border-block: var(--icon-stroke) solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% var(--icon-stroke) no-repeat;
+  }
+  .header-actions button { padding-inline: var(--header-bag-padding); }
+  .hero {
+    --hero-top: url('../assets/hero-tablet-top.jpg');
+    --hero-bottom: url('../assets/hero-tablet-bottom.jpg');
+    --hero-top-width: 59%;
+    --hero-top-height: 19.3%;
+    --hero-bottom-height: 48%;
+    background-color: #06090c;
+  }
+  .hero-subtitle { margin-top: var(--gap-xl); }
+  .collection-pair { grid-template-columns: minmax(0, 347fr) minmax(0, 293fr); }
+  .collection-feature, .story-layout { grid-template-columns: minmax(0, 1fr); }
+  .collection-copy { max-width: var(--featured-description-width); }
+}
+
+@media (max-width: 39.99rem) {
+  .hero {
+    --hero-top: url('../assets/hero-mobile-top.jpg');
+    --hero-bottom: url('../assets/hero-mobile-bottom.jpg');
+    --hero-top-width: 42.1%;
+    --hero-top-height: 10.484%;
+    --hero-bottom-height: 44.677%;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 12.3vw, var(--font-display)); }
+  .hero-subtitle { margin-top: var(--gap-md); }
+  .hero-description { line-height: 2; }
+  .collection-pair { grid-template-columns: minmax(0, 1fr); }
+  .story-copy h2 { font-size: var(--font-h2); }
+  .journal h2 { font-size: var(--font-h3); }
+  .shop-heading h2 { font-size: var(--font-h3); }
+  .product-price { font-size: var(--font-body); }
+  .footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-bottom { flex-direction: column; gap: var(--gap-2xs); }
+}
+
+@media (max-width: 22rem) {
+  .brand { max-width: 26vw; }
+  .hero-content { padding-inline: var(--margin-side); }
+}
+
+/* 태블릿과 모바일 시안에서 사진·본문이 세로로 바뀔 때의 간격 */
+@media (max-width: 74.99rem) {
+  .hero-photo::before {
+    /* 캡처의 보조 문구 끝부분을 사진 영역에서 가린다. */
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%, 0 46%, 10% 46%);
+  }
+  .hero .outlined-button { margin-top: calc(var(--gap-lg) + var(--8)); min-height: 3.625rem; padding-inline: var(--32); }
+  .philosophy h2::after { margin-block: var(--gap-lg); }
+  .collection-subtitle { font-size: var(--font-h3); }
+  .collection-feature { gap: var(--gap-2xl); }
+  .collection-copy .text-link { margin-top: var(--gap-md); }
+  .collection { padding-bottom: calc(var(--section-spacing) + var(--gap-sm) + var(--8)); }
+  .story-layout { gap: var(--gap-lg); }
+  .story-copy .text-link { margin-top: var(--gap-2xl); min-height: var(--icon-touch); }
+  .shop { padding-bottom: calc(var(--section-spacing) + var(--40)); }
+  .shop-heading { margin-bottom: calc(var(--64) + var(--4)); }
+  .journal .story-copy .text-link { margin-top: var(--gap-md); }
+  .product-grid { row-gap: calc(var(--gap-2xl) + var(--32)); }
+  .footer { padding-bottom: calc(var(--gap-2xl) + var(--8)); }
+}
+
+@media (max-width: 39.99rem) {
+  .hero-photo::before { clip-path: none; }
+  .hero .outlined-button { margin-top: var(--gap-xl); }
+  .philosophy h2::after { margin-block: var(--gap-md) var(--gap-lg); }
+  .section-title { margin-bottom: calc(var(--gap-xl) + var(--4)); }
+  .collection-subtitle { font-size: 1.375rem; }
+  .collection { padding-bottom: calc(var(--section-spacing) + var(--gap-xl) + var(--8)); }
+  .collection-feature { gap: var(--gap-lg); }
+  .story-copy h2 { margin-top: var(--gap-md); }
+  .craft .story-copy .text-link { margin-top: var(--gap-xl); }
+  .shop-heading { margin-bottom: var(--64); }
+  .product-name { font-size: var(--font-h3); }
+  .journal .story-copy .text-link { margin-top: var(--gap-xl); min-height: 2.25rem; }
+  .footer-mark { margin-block: var(--gap-xl); }
+}
