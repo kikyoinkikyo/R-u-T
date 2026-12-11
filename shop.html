@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="R u T? 상품 목록. 다관, 개완, 찻잔과 차 도구를 만나보세요."
+    />
+    <title>Shop | R u T?</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/shop.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <!-- 헤더와 펼침 메뉴는 같은 섹션으로 연결된다. -->
+    <header class="header">
+      <div class="container header-inner">
+        <nav class="desktop-nav" aria-label="주 메뉴">
+          <a href="index.html#about">About</a><a href="shop.html" aria-current="page">Shop</a
+          ><a href="index.html#journal">Journal</a>
+        </nav>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="메뉴 열기"
+          aria-haspopup="dialog"
+          aria-controls="menu"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+        <a class="brand" href="index.html#top" aria-label="R u T? 처음으로"
+          ><img src="assets/primary.png" alt="" width="188" height="70"
+        /></a>
+        <div class="header-actions">
+          <button
+            class="desktop-action"
+            type="button"
+            data-open="search"
+            aria-haspopup="dialog"
+          >
+            Search
+          </button>
+          <button
+            class="desktop-action"
+            type="button"
+            data-open="account"
+            aria-haspopup="dialog"
+          >
+            Account
+          </button>
+          <button type="button" data-open="bag" aria-haspopup="dialog">
+            Bag
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="catalog">
+      <div class="container catalog-content">
+        <h1 class="catalog-title" lang="en">Shop</h1>
+        <nav class="catalog-category" aria-label="상품 카테고리">
+          <button type="button" data-category="all" aria-pressed="true">All</button>
+          <button type="button" data-category="teapots" aria-pressed="false">Teapots</button>
+          <button type="button" data-category="gaiwans" aria-pressed="false">Gaiwans</button>
+          <button type="button" data-category="tea-bowls" aria-pressed="false">Tea Bowls</button>
+          <button type="button" data-category="teacups" aria-pressed="false">Teacups</button>
+        </nav>
+        <section class="catalog-toolbar" aria-label="상품 필터 및 정렬">
+          <div class="catalog-toolbar-row">
+            <p class="catalog-count" aria-live="polite">13 Products</p>
+            <div class="catalog-controls">
+              <button type="button" class="catalog-control" data-panel="filter-panel" aria-expanded="false" aria-controls="filter-panel">Filter <span class="catalog-indicator" aria-hidden="true">+</span></button>
+              <button type="button" class="catalog-control" data-panel="sort-panel" aria-expanded="false" aria-controls="sort-panel">Sort by <span class="catalog-indicator" aria-hidden="true">+</span></button>
+            </div>
+          </div>
+          <div id="filter-panel" class="catalog-panel" hidden><fieldset><legend>Material</legend><label><input type="checkbox" name="material" value="glass"> Glass</label><label><input type="checkbox" name="material" value="ceramic"> Ceramic</label><button type="button" class="catalog-reset">Clear filters</button></fieldset></div>
+          <div id="sort-panel" class="catalog-panel" hidden><fieldset><legend class="catalog-visually-hidden">Sort by</legend><label><input type="radio" name="sort" value="recommended" checked> Recommended</label><label><input type="radio" name="sort" value="price-asc"> Price: Low to High</label><label><input type="radio" name="sort" value="price-desc"> Price: High to Low</label></fieldset></div>
+        </section>
+        <section class="catalog-products" aria-label="상품 목록">
+          <div class="catalog-grid"></div>
+          <p class="catalog-empty" hidden>조건에 맞는 상품이 없습니다.</p>
+          <noscript>상품 목록을 표시하려면 JavaScript를 활성화해 주세요.</noscript>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-groups">
+          <nav aria-label="하단 메뉴">
+            <h2>Navigation</h2>
+            <a href="index.html#about">About</a><a href="shop.html" aria-current="page">Shop</a
+            ><a href="index.html#journal">Journal</a>
+          </nav>
+          <div>
+            <h2>Support</h2>
+            <button type="button" data-info="Contact">Contact</button>
+            <button type="button" data-info="FAQ">FAQ</button>
+            <button type="button" data-info="Shopping Guide">
+              Shopping Guide
+            </button>
+          </div>
+          <div>
+            <h2>Social</h2>
+            <button type="button" data-info="Instagram">Instagram</button>
+          </div>
+        </div>
+        <img
+          class="footer-mark"
+          src="assets/wordmark.jpg"
+          width="1686"
+          height="523"
+          alt="R u T?"
+          loading="lazy"
+        />
+        <div class="footer-bottom">
+          <small>© 2026 R u T? All rights reserved.</small>
+          <div>
+            <button type="button" data-info="Terms">Terms</button
+            ><button type="button" data-info="Privacy">Privacy</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 태블릿·모바일 전체 화면 메뉴. dialog가 배경 조작과 탭 이동을 제한한다. -->
+    <dialog id="menu" class="menu-panel" aria-label="메뉴">
+      <div class="container menu-layout">
+        <div class="menu-header">
+          <form method="dialog">
+            <button class="menu-close" aria-label="메뉴 닫기" autofocus>
+              <span aria-hidden="true"></span>
+            </button>
+          </form>
+          <button
+            class="menu-bag"
+            type="button"
+            data-open="bag"
+            aria-haspopup="dialog"
+          >
+            Bag
+          </button>
+        </div>
+
+        <div class="menu-content">
+          <nav class="menu-links" aria-label="태블릿 및 모바일 메뉴">
+            <a href="index.html#about"
+              ><span class="menu-number" aria-hidden="true">01</span
+              ><span lang="en">About</span
+              ><span class="menu-arrow" aria-hidden="true"></span
+            ></a>
+            <a href="shop.html" aria-current="page"
+              ><span class="menu-number" aria-hidden="true">02</span
+              ><span lang="en">Shop</span
+              ><span class="menu-arrow" aria-hidden="true"></span
+            ></a>
+            <a href="index.html#journal"
+              ><span class="menu-number" aria-hidden="true">03</span
+              ><span lang="en">Journal</span
+              ><span class="menu-arrow" aria-hidden="true"></span
+            ></a>
+          </nav>
+
+          <div class="menu-actions">
+            <button type="button" data-open="search" aria-haspopup="dialog">
+              Search
+            </button>
+            <button type="button" data-open="account" aria-haspopup="dialog">
+              Account
+            </button>
+          </div>
+        </div>
+
+        <img
+          class="menu-wordmark"
+          src="assets/menu-wordmark.png"
+          width="672"
+          height="205"
+          alt="R u T?"
+        />
+      </div>
+    </dialog>
+
+    <dialog id="search" class="panel" aria-labelledby="search-title">
+      <form method="dialog">
+        <button class="close" aria-label="닫기">×</button>
+      </form>
+      <h2 id="search-title">Shop</h2>
+      <label for="product-query">상품 검색</label>
+      <input
+        id="product-query"
+        type="search"
+        placeholder="상품명 입력"
+        autocomplete="off"
+        autofocus
+      />
+      <p id="search-status" role="status"></p>
+      <ul class="search-results"></ul>
+    </dialog>
+
+    <dialog id="detail" class="panel" aria-labelledby="detail-title">
+      <form method="dialog">
+        <button class="close" aria-label="닫기" autofocus>×</button>
+      </form>
+      <div class="detail-content">
+        <img class="detail-image" alt="" hidden />
+        <h2 id="detail-title"></h2>
+        <p class="detail-description"></p>
+        <p class="detail-price" hidden></p>
+      </div>
+    </dialog>
+  </body>
+</html>

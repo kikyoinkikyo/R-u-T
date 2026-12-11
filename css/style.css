@@ -383,3 +383,114 @@ html:has(.intro[open]), body:has(.intro[open]) { overflow: hidden; }
 
 /* 처음에는 대화상자를 알리고, Tab을 누르면 진입 버튼에 포커스가 간다. */
 .intro-layout:focus { outline: none; }
+
+/* Shop 페이지 상품 목록 */
+.catalog { padding-block: var(--section-spacing); }
+.catalog-title {
+  align-self: flex-end;
+  font: 400 var(--font-display)/1.1 var(--font-serif);
+}
+.catalog-category {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--gap-sm) var(--gap-lg);
+}
+.catalog-category button { font: 400 var(--font-h1)/1.2 var(--font-serif); }
+.catalog-category [aria-pressed="true"] { font-weight: 700; }
+.catalog-toolbar-row, .catalog-controls, .catalog-control {
+  display: flex;
+  align-items: center;
+}
+.catalog-toolbar-row { justify-content: space-between; gap: var(--gap-sm); }
+.catalog-count { color: var(--text-secondary); }
+.catalog-controls { gap: var(--gap-lg); }
+.catalog-control { padding-block: var(--gap-xs); white-space: nowrap; gap: var(--gap-xs); }
+.catalog-indicator { width: 1ch; text-align: center; }
+.catalog-panel { display: flex; justify-content: flex-end; margin-top: var(--gap-sm); }
+.catalog-panel fieldset {
+  display: grid;
+  gap: var(--gap-sm);
+  margin: 0;
+  padding: var(--gap-sm) var(--gap-md);
+  border: 1px solid var(--border-default);
+}
+.catalog-panel legend, .catalog-reset, .catalog-empty { color: var(--text-secondary); }
+.catalog-panel label { display: flex; align-items: center; gap: var(--gap-xs); cursor: pointer; }
+.catalog-panel input { accent-color: var(--text-primary); }
+.catalog-reset { text-align: left; text-decoration: underline; }
+.catalog-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.catalog-empty { padding-block: var(--gap-2xl); text-align: center; }
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+.catalog-card {
+  position: relative;
+  min-width: 0;
+  --catalog-name-size: var(--font-h3);
+  --catalog-korean-size: var(--font-body);
+  --catalog-price-size: var(--font-body-lg);
+}
+.catalog-featured {
+  grid-column: span 2;
+  --catalog-name-size: var(--font-h2);
+  --catalog-korean-size: var(--font-body-lg);
+  --catalog-price-size: var(--font-featured-price);
+}
+.catalog-media { overflow: hidden; aspect-ratio: 3 / 4; background: var(--background-surface); }
+.catalog-media img { width: 100%; height: 100%; object-fit: cover; }
+.catalog-info { display: grid; gap: var(--gap-md); padding-top: var(--gap-sm); }
+.catalog-name { font: 400 var(--catalog-name-size)/1.2 var(--font-serif); }
+.catalog-name-ko { margin-top: var(--gap-xs); font-size: var(--catalog-korean-size); }
+.catalog-price { font-size: var(--catalog-price-size); }
+.catalog-info { overflow-wrap: anywhere; }
+
+@media (min-width: 75rem) {
+  .catalog-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+    /* 시안의 1680px 그리드와 헤더의 왼쪽 여백을 맞춘다. */
+    width: min(var(--container-width), calc(100vw - 2 * var(--margin-side)));
+    margin-inline-start: max(var(--margin-side), calc((100% - var(--container-width)) / 2));
+  }
+  .catalog-title { padding: 10px; }
+  .catalog-toolbar { font-size: var(--font-body-sm); }
+  .catalog-toolbar-row { min-height: 41px; }
+}
+
+/* 상품 정보의 위치는 입력 장치와 관계없이 Shop 시안의 분기점을 따른다. */
+@media (width > 1024px) {
+  .catalog-featured { grid-row: span 2; }
+  .catalog-featured .catalog-media { position: absolute; inset: 0; aspect-ratio: auto; }
+  .catalog-info {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--gap-lg) var(--gap-sm);
+    text-align: center;
+    color: var(--text-inverse);
+    background: rgb(0 0 0 / 30%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .catalog-featured .catalog-info { padding-block: var(--gap-xl); }
+  .catalog-card:hover .catalog-info, .catalog-card:focus .catalog-info { opacity: 1; }
+  .catalog-mosaic .catalog-card:nth-child(n+6):nth-child(-n+9) {
+    margin-top: max(0px, calc(var(--gap-xl) - var(--grid-gutter)));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-info { transition: opacity 200ms ease; }
+}

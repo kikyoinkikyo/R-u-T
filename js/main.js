@@ -12,11 +12,11 @@ const detailImage = document.querySelector('.detail-image');
 const compactHeader = matchMedia('(max-width: 74.99rem)');
 
 // 카드의 내용을 읽어 검색과 상품 상세 보기에서 함께 사용한다.
-const products = Array.from(document.querySelectorAll('.product'), (card) => ({
+const products = Array.from(document.querySelectorAll('.product, .catalog-card'), (card) => ({
   card,
-  title: card.querySelector('.product-name').textContent,
-  description: card.querySelector('.product-description').textContent,
-  price: card.querySelector('.product-price').textContent,
+  title: card.querySelector('.product-name, .catalog-name').textContent,
+  description: card.querySelector('.product-description, .catalog-name-ko').textContent,
+  price: card.querySelector('.product-price, .catalog-price').textContent,
   image: card.querySelector('img').getAttribute('src'),
 }));
 
@@ -25,12 +25,12 @@ const information = {
   bag: { title: 'Bag', description: '장바구니가 비어 있습니다.' },
   'material-detail': {
     title: 'The Texture of Snow.',
-    description: document.querySelector('.craft .story-copy p:not(.eyebrow)').innerText,
+    description: document.querySelector('.craft .story-copy p:not(.eyebrow)')?.innerText,
     image: 'assets/craft.jpg',
   },
   'journal-detail': {
     title: 'A moment for tea.',
-    description: document.querySelector('.journal .story-copy p:not(.eyebrow)').textContent,
+    description: document.querySelector('.journal .story-copy p:not(.eyebrow)')?.textContent,
     image: 'assets/journal.jpg',
   },
 };
@@ -94,7 +94,9 @@ document.querySelectorAll('[data-open]').forEach((button) => {
 });
 
 products.forEach((product) => {
-  product.card.addEventListener('click', () => showDetail(product));
+  if (product.card.matches('button')) {
+    product.card.addEventListener('click', () => showDetail(product));
+  }
 });
 query.addEventListener('input', updateResults);
 
@@ -109,7 +111,10 @@ document.querySelectorAll('[data-info]').forEach((button) => {
 menu.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     menu.close();
-    const section = document.querySelector(link.hash);
+    if (!link.hash || link.origin !== location.origin ||
+        link.pathname !== location.pathname || link.search !== location.search) return;
+    const section = document.getElementById(link.hash.slice(1));
+    if (!section) return;
     section.tabIndex = -1;
     section.focus({ preventScroll: true });
   });
@@ -132,6 +137,7 @@ function showSiteIntro() {
   if (navigation?.type !== 'reload' && (location.hash || internalVisit)) return;
 
   const intro = document.querySelector('#site-intro');
+  if (!intro) return;
   // 두 화면 중 하나를 처음에만 선택한다. 리사이즈는 CSS에서 처리한다.
   const dark = Math.random() < 0.5;
   const darkEntry = intro.querySelector('.intro-dark-entry');
